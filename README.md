@@ -1,5 +1,9 @@
 # Modern Statistics for Modern Biology (한국어 번역 프로젝트)
 
+[![Deploy](https://github.com/partrita/modern-bio-stats/actions/workflows/deploy.yml/badge.svg)](https://github.com/partrita/modern-bio-stats/actions/workflows/deploy.yml)
+[![License](https://img.shields.io/github/license/partrita/modern-bio-stats.svg)](https://github.com/partrita/modern-bio-stats/blob/main/LICENSE)
+[![Live demo](https://img.shields.io/badge/live%20demo-visit-2ea44f)](https://partrita.github.io/modern-bio-stats/)
+
 이 리포지토리는 **"Modern Statistics for Modern Biology"** (Susan Holmes & Wolfgang Huber 저) 의 한국어 번역 프로젝트입니다.
 
 ## 원본 책 정보
