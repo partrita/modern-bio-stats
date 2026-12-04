@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>4&nbsp; 매개변수가 핵심입니다. – Modern Statistics for Modern Biology</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -34,15 +40,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="./01-chap.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-45c1b2e5a2b0567ccfb99e4dfc03f650.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c9b791aeeaccc2bbf2f53c5a275786ad.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -72,7 +78,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -104,17 +110,17 @@ window.Quarto = {
 <link rel="stylesheet" href="msmb.css">
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02-chap.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">매개변수가 핵심입니다.</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02-chap.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">매개변수가 핵심입니다.</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -125,7 +131,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Modern Statistics for Modern Biology</a> 
@@ -252,7 +258,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -303,7 +309,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -414,7 +420,7 @@ e100
 <p>질문 2.2</p>
 <p>()의 서로 다른 값들을 사용하여 이 시뮬레이션을 반복해 보세요. 단순히 시행착오를 통해 관찰된 값에 가까운 카운트를 주는 값을 찾을 수 있나요?</p>
 <p>그래서 우리는 많은 가능한 값들을 시도해 보고 무차별 대입(brute force)으로 진행할 수 있습니다. 하지만 우리는 좀 더 우아한 작업을 수행하여, 어떤 값이 우리 데이터를 관찰할 확률을 최대화하는지 확인하기 위해 약간의 수학을 사용할 것입니다. 푸아송 매개변수의 값이 (m)일 때 데이터를 볼 확률을 계산해 봅시다. 데이터가 독립적인 추출로부터 유도되었다고 가정하므로, 이 확률은 단순히 개별 확률들의 곱입니다:</p>
-<p>[ P(58 , 34 , 7 , 7 ;|; (m)) = P(0)<sup>{58}P(1)</sup>{34}P(2)<sup>{7}P(7)</sup>{1}. ]</p>
+<p>[ P(58 , 34 , 7 , 7 ;|; (m)) = P(0)^{58}P(1)^{34}P(2)^{7}P(7)^{1}. ]</p>
 <p>(m=3)에 대해 이를 계산할 수 있습니다2.</p>
 <p>2 여기서 R의 벡터화를 어떻게 사용하는지 주목하세요: <code>dpois</code> 호출은 네 가지 서로 다른 숫자에 해당하는 네 개의 값을 반환합니다. 그런 다음 <code>^</code> 연산자를 사용하여 이들을 각각 58, 34, 7, 1의 거듭제곱으로 취하며, 다시 네 개의 값을 얻습니다. 마지막으로 <code>prod</code> 함수를 사용하여 이들을 하나의 숫자인 곱으로 합칩니다.</p>
 <pre><code>prod(dpois(c(0, 1, 2, 7), lambda = 3) ^ (c(58, 34, 7, 1)))
@@ -553,7 +559,7 @@ probs[which.max(likelihood)]
 <p>0부터 1까지의 (p) 범위에 대해 이를 플롯해 봅니다 (그림 2.6).</p>
 <pre><code>p_seq = seq(0, 1, by = 0.001)
 plot(p_seq, loglikelihood(p_seq), xlab = "p", ylab = "log f(p|y)", type = "l")</code></pre>
-<p><a href="02-chap_files/figure-html/fig-loglikelihood-1-1.png &quot;그림 2.6: n=300 및 y=40에 대한 로그 우도 함수 플롯.&quot;"><img src="02-chap_files/figure-html/fig- loglikelihood-1-1.png" class="img-fluid"></a></p>
+<p><a href="02-chap_files/figure-html/fig-loglikelihood-1-1.png" title="그림 2.6: n=300 및 y=40에 대한 로그 우도 함수 플롯."><img src="02-chap_files/figure-html/fig- loglikelihood-1-1.png" class="img-fluid"></a></p>
 <p>그림 2.6: (n=300) 및 (y=40)에 대한 로그 우도 함수 플롯.</p>
 <p>최댓값은 40/300 = 0.1333… 지점에 위치하며 이는 직관과 일치하지만, 함수가 최댓값 주변에서 상당히 평평하여 (p)의 다른 값들도 거의 비슷하게 발생할 가능성이 있음을 알 수 있습니다. 우리는 이후 섹션에서 베이지안 방법을 사용하여 단일 최댓값만을 고르는 대신 (p)에 대한 값의 범위를 어떻게 다룰 수 있는지 살펴볼 것입니다.</p>
 </section>
@@ -814,7 +820,7 @@ X-squared = 12.255, df = 1, p-value = 0.0004641</code></pre>
 <section id="특수한-다항-분포-하디-와인버그-평형-hardy-weinberg-equilibrium" class="level3" data-number="4.6.2">
 <h3 data-number="4.6.2" class="anchored" data-anchor-id="특수한-다항-분포-하디-와인버그-평형-hardy-weinberg-equilibrium"><span class="header-section-number">4.6.2</span> 2.7.2 특수한 다항 분포: 하디-와인버그 평형 (Hardy-Weinberg equilibrium)</h3>
 <p>여기서 우리는 두 대립유전자 M과 N을 결합하여 생성된 세 가지 가능한 수준을 가진 다항 분포의 사용을 강조합니다. 모집단에서 대립유전자 M의 전체 빈도가 (p)이고, N의 빈도가 (q = 1-p)라고 가정합시다. 하디-와인버그 모델은 유전자형에서 두 대립유전자의 빈도가 독립적일 때, 소위 <strong>하디-와인버그 평형</strong>(Hardy-Weinberg equilibrium, HWE) 상태에서 (p)와 (q) 사이의 관계를 살펴봅니다. 이는 성별 간에 대립유전자가 균등하게 분포되어 있는 대규모 집단에서 무작위 교배가 이루어지는 경우에 해당합니다. 세 가지 유전자형의 확률은 다음과 같습니다:</p>
-<p>[ p_{}=p<sup>2,p_{}=q</sup>2,p_{}=2pq ]</p>
+<p>[ p_{}=p^2,p_{}=q^2,p_{}=2pq ]</p>
 <p>우리는 유전자형 MM, MN, NN에 대한 빈도 ((n_{},,n_{},,n_{}))과 총합 (S=n_{}+ n_{}+n_{}) 만을 관찰합니다. 범주들의 확률이 식 2.5에 의해 주어질 때 관찰된 데이터의 확률인 우도를 다항 분포 공식을 사용하여 쓸 수 있습니다.</p>
 <p>[ P(n_{},,n_{},,n_{};|;p) = {S n_{},n_{},n_{}} (p<sup>2)</sup>{n_{}} ,, (2pq)^{n_{}} ,, (q<sup>2)</sup>{n_{}}, ]</p>
 <p>그리고 HWE하에서의 로그 우도는 다음과 같습니다.</p>
@@ -984,7 +990,7 @@ y = vapply(rp,
            function(x) rbinom(1, prob = x, size = 300), 
            integer(1))
 hist(y, breaks = 50, col = "orange", main = "", xlab = "")</code></pre>
-<p><a href="02-chap_files/figure-html/fig-histmarginal-1-1.png &quot;그림 2.20: Y의 주변 분포.&quot;"><img src="02-chap_files/figure-html/fig- histmarginal-1-1.png" class="img-fluid"></a></p>
+<p><a href="02-chap_files/figure-html/fig-histmarginal-1-1.png" title="그림 2.20: Y의 주변 분포."><img src="02-chap_files/figure-html/fig- histmarginal-1-1.png" class="img-fluid"></a></p>
 <p>그림 2.20: (Y)의 주변 분포.</p>
 <p>질문 2.18</p>
 <p>R의 벡터화 기능을 사용하고 <code>rbinom(length(rp), rp, size = 300)</code>이라고 씀으로써 위의 코드 청크에서와 동일한 결과를 얻을 수 있는지 확인해 보세요.</p>
@@ -1079,7 +1085,7 @@ p_seq[which.max(densPost2)]   # MAP 추정치
 
      2.5%     97.5% 
 0.1131080 0.1590221 </code></pre>
-<p><a href="imgs/DESeq2-Prediction-Interval.png &quot;그림 2.23: Love 등(2014)의 예시는 초록색과 보라색 유전자에 대한 우도(실선, 1로 적분되도록 스케일 조정됨), 사후 분포(점선), 그리고 사전 분포(검은색 실선)의 플롯을 보여줍니다: 보라색 유전자의 더 높은 분산으로 인해 그 우도는 더 넓고 덜 뾰족하며(정보가 적음을 나타냄), 사전 분포가 초록색 유전자의 경우보다 그 사후 분포에 더 많은 영향을 미칩니다. 최댓값 지점에서의 초록색 사후 분포의 더 강한 곡률은 MAP 로그 폴드 변화(logarithmic fold change, LFC) 추정치(가로 오차 막대)에 대해 보고된 표준 오차가 더 작음을 의미합니다.&quot;"><img src="imgs/DESeq2-Prediction-Interval.png" class="img-fluid"></a></p>
+<p><a href="imgs/DESeq2-Prediction-Interval.png" title="그림 2.23: Love 등(2014)의 예시는 초록색과 보라색 유전자에 대한 우도(실선, 1로 적분되도록 스케일 조정됨), 사후 분포(점선), 그리고 사전 분포(검은색 실선)의 플롯을 보여줍니다: 보라색 유전자의 더 높은 분산으로 인해 그 우도는 더 넓고 덜 뾰족하며(정보가 적음을 나타냄), 사전 분포가 초록색 유전자의 경우보다 그 사후 분포에 더 많은 영향을 미칩니다. 최댓값 지점에서의 초록색 사후 분포의 더 강한 곡률은 MAP 로그 폴드 변화(logarithmic fold change, LFC) 추정치(가로 오차 막대)에 대해 보고된 표준 오차가 더 작음을 의미합니다."><img src="imgs/DESeq2-Prediction-Interval.png" class="img-fluid"></a></p>
 <p>그림 2.23: Love, Huber, Anders (<a href="16-chap.html#ref-LoveDESeq2">2014</a>)의 예시는 초록색과 보라색 유전자에 대한 우도(실선, 1로 적분되도록 스케일 조정됨), 사후 분포(점선), 그리고 사전 분포(검은색 실선)의 플롯을 보여줍니다: 보라색 유전자의 더 높은 분산으로 인해 그 우도는 더 넓고 덜 뾰족하며(정보가 적음을 나타냄), 사전 분포가 초록색 유전자의 경우보다 그 사후 분포에 더 많은 영향을 미칩니다. 최댓값 지점에서의 초록색 사후 분포의 더 강한 곡률은 MAP 로그 폴드 변화(logarithmic fold change, LFC) 추정치(가로 오차 막대)에 대해 보고된 표준 오차가 더 작음을 의미합니다.</p>
 </section>
 </section>
@@ -1168,7 +1174,7 @@ expplot(width(betweenmotifs), rate = 1/mean(width(betweenmotifs)),
 <h3 data-number="4.9.1" class="anchored" data-anchor-id="의존성이-있는-경우의-모델링"><span class="header-section-number">4.9.1</span> 2.10.1 의존성이 있는 경우의 모델링</h3>
 <p>2.8절에서 보았듯이, 뉴클레오타이드 서열은 종종 의존성을 갖습니다: 특정 위치에서 어떤 뉴클레오타이드를 보게 될 확률은 주변 서열에 의존하는 경향이 있습니다. 여기서 우리는 <strong>마르코프 체인(Markov chain)</strong> 을 사용하여 의존성 모델링을 실습해 볼 것입니다. 우리는 인간 유전체의 8번 염색체 영역들을 살펴보고, CpG15 섬(islands)이라 불리는 영역들과 나머지 영역들 사이의 차이점을 발견해 보려 합니다.</p>
 <p>15 CpG는 5’-C-phosphate-G-3’을 의미합니다; 즉, C가 가닥을 따라 인산염을 통해 G와 연결되어 있음을 뜻합니다 (이는 2.7절의 C-G 염기쌍과는 무관합니다). CpG 디뉴클레오타이드의 사이토신은 메틸화될 수 있으며, 이는 유전자 발현 수준을 변화시킵니다. 이러한 유형의 유전자 조절은 <strong>후생유전학(epigenetics)</strong> 의 일부입니다. 위키백과에서 더 많은 정보를 찾을 수 있습니다: <a href="https://en.wikipedia.org/wiki/CpG_site">CpG 사이트(CpG site)</a> 및 <a href="https://en.wikipedia.org/wiki/Epigenetics">후생유전학(epigenetics)</a>.</p>
-<p>우리는 유전체에서 섬들의 시작점과 끝점이 어디인지 알려주는 (Irizarry, Wu, Anders (<a href="16-chap.html#ref-Irizarry2009">2009</a>)에 의해 생성된) 데이터를 사용하여, 뉴클레오타이드들과 ‘CG’, ‘CT’, ‘CA’, ’CC’와 같은 다이그램들의 빈도를 살펴볼 것입니다. 따라서 우리는 뉴클레오타이드 발생 사이에 의존성이 있는지, 그리고 있다면 이를 어떻게 모델링할지 물을 수 있습니다.</p>
+<p>우리는 유전체에서 섬들의 시작점과 끝점이 어디인지 알려주는 (Irizarry, Wu, Anders (<a href="16-chap.html#ref-Irizarry2009">2009</a>)에 의해 생성된) 데이터를 사용하여, 뉴클레오타이드들과 ‘CG’, ‘CT’, ‘CA’, ‘CC’와 같은 다이그램들의 빈도를 살펴볼 것입니다. 따라서 우리는 뉴클레오타이드 발생 사이에 의존성이 있는지, 그리고 있다면 이를 어떻게 모델링할지 물을 수 있습니다.</p>
 <pre><code>library("BSgenome.Hsapiens.UCSC.hg19")
 chr8  =  Hsapiens$chr8
 CpGtab = read.table("../data/model-based-cpg-islands-hg19.txt",
@@ -1212,7 +1218,7 @@ plotTracks(
     AnnotationTrack(grCpG, name = "CpG"), ideo),
     from = 2200000, to = 5800000,
     shape = "box", fill = "#006400", stacking = "dense")</code></pre>
-<p><a href="02-chap_files/figure-html/fig-freqandbayes-ideo-1.png &quot;그림 2.26: 8번 염색체의 선택된 영역에 있는 CpG 위치들의 Gviz 플롯.&quot;"><img src="02-chap_files/figure-html/fig-freqandbayes- ideo-1.png" class="img-fluid"></a></p>
+<p><a href="02-chap_files/figure-html/fig-freqandbayes-ideo-1.png" title="그림 2.26: 8번 염색체의 선택된 영역에 있는 CpG 위치들의 Gviz 플롯."><img src="02-chap_files/figure-html/fig-freqandbayes- ideo-1.png" class="img-fluid"></a></p>
 <p>그림 2.26: <strong><a href="https://bioconductor.org/packages/Gviz/">Gviz</a></strong>를 이용한 8번 염색체의 선택된 영역에 있는 CpG 위치들의 플롯.</p>
 <p>우리는 이제 CpG 섬인 <code>irCpG</code>와 그 사이의 영역들(<code>gaps(irCpG)</code>)에 해당하는 염색체 서열 상의 소위 뷰(views)들을 정의합니다. 결과로 나오는 객체 <code>CGIview</code>와 <code>NonCGIview</code>는 오직 좌표들만을 포함하며 서열 그 자체는 포함하지 않으므로 (이들은 큰 객체인 <code>Hsapiens$chr8</code>에 머뭅니다), 저장 공간 측면에서 상당히 가볍습니다.</p>
 <pre><code>CGIview    = Views(unmasked(Hsapiens$chr8), irCpG)
@@ -1607,7 +1613,8 @@ ggplot(dfbetas) +
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1616,8 +1623,69 @@ ggplot(dfbetas) +
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1631,6 +1699,7 @@ ggplot(dfbetas) +
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1793,44 +1862,54 @@ ggplot(dfbetas) +
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1929,7 +2008,10 @@ ggplot(dfbetas) +
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./01-chap.html" class="pagination-link" aria-label="이산 데이터를 위한 생성 모델">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">이산 데이터를 위한 생성 모델</span></span>

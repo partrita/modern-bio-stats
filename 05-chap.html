@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>7&nbsp; 군집화 (Clustering) – Modern Statistics for Modern Biology</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -34,15 +40,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="./04-chap.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-45c1b2e5a2b0567ccfb99e4dfc03f650.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c9b791aeeaccc2bbf2f53c5a275786ad.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -75,17 +81,17 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="msmb.css">
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-chap.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">군집화 (Clustering)</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-chap.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">군집화 (Clustering)</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -96,7 +102,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Modern Statistics for Modern Biology</a> 
@@ -223,7 +229,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -268,7 +274,7 @@ ul.task-list li input[type="checkbox"] {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -500,15 +506,15 @@ as.dist(mutC)
 </ol>
 <p>알고리즘이 실행될 때마다 2단계에서 서로 다른 초기 시드들이 뽑힐 것이며, 일반적으로 이는 서로 다른 최종 결과로 이어질 수 있습니다. 널리 쓰이는 구현체는 <strong><a href="https://cran.r-project.org/web/packages/cluster/">cluster</a></strong> 패키지의 <code>pam</code> 함수입니다.</p>
 <p>방법의 약간의 변형으로 메도이드를 클러스터의 산술 평균(질량 중심)으로 대체하는 것을 (k)-평균(((k)-means)이라고 합니다. PAM에서는 중심이 관측치인 반면, (k)-평균에서는 일반적으로 그렇지 않습니다. <code>kmeans</code> 함수는 모든 R 설치 시 <strong><a href="https://cran.r-project.org/web/packages/stats/">stats</a></strong> 패키지와 함께 제공됩니다; 예시 실행 결과가 그림 5.9에 나와 있습니다.</p>
-<p>[<img src="05-chap_files/figure-html/fig-clust- kmeansastep1-1.png" class="img-fluid">](05-chap_files/figure-html/fig-clust-kmeansastep1-1.png “그림 5.9 (a):”)</p>
+<p><a href="05-chap_files/figure-html/fig-clust-kmeansastep1-1.png" title="그림 5.9 (a):"><img src="05-chap_files/figure-html/fig-clust- kmeansastep1-1.png" class="img-fluid"></a></p>
 <ol type="a">
 <li></li>
 </ol>
-<p>[<img src="05-chap_files/figure-html/fig-clust- kmeansastep1-2.png" class="img-fluid">](05-chap_files/figure-html/fig-clust-kmeansastep1-2.png “그림 5.9 (b):”)</p>
+<p><a href="05-chap_files/figure-html/fig-clust-kmeansastep1-2.png" title="그림 5.9 (b):"><img src="05-chap_files/figure-html/fig-clust- kmeansastep1-2.png" class="img-fluid"></a></p>
 <ol start="2" type="a">
 <li></li>
 </ol>
-<p>[<img src="05-chap_files/figure-html/fig-clust- kmeansastep1-3.png" class="img-fluid">](05-chap_files/figure-html/fig-clust-kmeansastep1-3.png “그림 5.9 (c):”)</p>
+<p><a href="05-chap_files/figure-html/fig-clust-kmeansastep1-3.png" title="그림 5.9 (c):"><img src="05-chap_files/figure-html/fig-clust- kmeansastep1-3.png" class="img-fluid"></a></p>
 <ol start="3" type="a">
 <li></li>
 </ol>
@@ -731,13 +737,13 @@ table(mc7df$cluster)
 <p><strong>하향식 계층 구조(Top-down hierarchies)</strong>. 대안적인 하향식 접근 방식은 모든 객체를 가져와서 선택된 기준에 따라 순차적으로 분할합니다. 이러한 소위 <strong>재귀적 분할(recursive partitioning)</strong> 방법은 종종 의사 결정 나무(decision trees)를 만드는 데 사용됩니다. 이들은 예측(예를 들어 의료 진단이 주어졌을 때의 생존 기간)에 유용할 수 있습니다: 우리는 그러한 사례들에서 분할을 통해 불균질한 모집단을 더 균질한 하위 그룹으로 나누기를 희망합니다. 이 장에서 우리는 상향식 접근 방식에 집중합니다. <a href="12-chap.html">12장</a>에서 비지도 학습과 분류에 대해 이야기할 때 분할 방식으로 다시 돌아올 것입니다.</p>
 <section id="집계된-클러스터-간의-비유사성을-어떻게-계산하는가" class="level3" data-number="7.5.1">
 <h3 data-number="7.5.1" class="anchored" data-anchor-id="집계된-클러스터-간의-비유사성을-어떻게-계산하는가"><span class="header-section-number">7.5.1</span> 5.6.1 집계된 클러스터 간의 (비)유사성을 어떻게 계산하는가?</h3>
-<p><a href="imgs/ClusterStepChoiceSingle1b.png &quot;그림 5.18: 단일 연결법(single linkage method)에서, 그룹 C_1과 C_2 사이의 거리는 두 그룹의 점들 사이의 가장 짧은 거리로 정의됩니다.&quot;"><img src="imgs/ClusterStepChoiceSingle1b.png" class="img-fluid"></a></p>
+<p><a href="imgs/ClusterStepChoiceSingle1b.png" title="그림 5.18: 단일 연결법(single linkage method)에서, 그룹 C_1과 C_2 사이의 거리는 두 그룹의 점들 사이의 가장 짧은 거리로 정의됩니다."><img src="imgs/ClusterStepChoiceSingle1b.png" class="img-fluid"></a></p>
 <p>그림 5.18: 단일 연결법(single linkage method)에서, 그룹 (C_1)과 (C_2) 사이의 거리는 두 그룹의 점들 사이의 가장 짧은 거리로 정의됩니다.</p>
 <p>상향식으로 작동하는 계층적 군집화 알고리즘은 가장 유사한 관측치들을 함께 그룹화함으로써 쉽게 시작할 수 있습니다. 하지만 우리에게는 단순히 모든 개별 객체 쌍 사이의 거리 그 이상의 것이 필요할 것입니다. 일단 합쳐지고 나면, 새로 형성된 클러스터와 다른 모든 점(또는 기존 클러스터) 사이의 거리가 어떻게 계산되는지 명시해야 합니다. 개별 객체 간 거리에 기반한 여러 선택지가 있으며, 각 선택은 서로 다른 유형의 계층적 군집화를 결과로 냅니다.</p>
 <p><strong>최소 도약(minimal jump)</strong> 방법은 <strong>단일 연결법(single linkage)</strong> 또는 최근접 이웃(nearest neighbor) 방법이라고도 불리며, 클러스터 사이의 거리를 두 클러스터에 있는 임의의 두 점 사이의 가장 작은 거리로 계산합니다 (그림 5.18 참조):</p>
 <p>[ d_{12} = <em>{i C_1, j C_2 } d</em>{ij}. ]</p>
 <p>이 방법은 점들의 연속적인 줄(strings)처럼 보이는 클러스터를 만드는 경향이 있습니다. 클러스터 트리는 종종 빗(comb) 모양을 띱니다.</p>
-<p><a href="imgs/ClusterStepChoiceComplete1b.png &quot;그림 5.19: 완전 연결법(complete linkage method)에서, 그룹 C_1과 C_2 사이의 거리는 두 그룹의 점 쌍 사이의 최대 거리로 정의됩니다.&quot;"><img src="imgs/ClusterStepChoiceComplete1b.png" class="img-fluid"></a></p>
+<p><a href="imgs/ClusterStepChoiceComplete1b.png" title="그림 5.19: 완전 연결법(complete linkage method)에서, 그룹 C_1과 C_2 사이의 거리는 두 그룹의 점 쌍 사이의 최대 거리로 정의됩니다."><img src="imgs/ClusterStepChoiceComplete1b.png" class="img-fluid"></a></p>
 <p>그림 5.19: 완전 연결법(complete linkage method)에서, 그룹 (C_1)과 (C_2) 사이의 거리는 두 그룹의 점 쌍 사이의 최대 거리로 정의됩니다.</p>
 <p><strong>최대 도약(maximum jump)</strong> (또는 <strong>완전 연결법(complete linkage)</strong>) 방법은 클러스터 사이의 거리를 두 클러스터에 있는 임의의 두 객체 사이의 가장 큰 거리로 정의합니다 (그림 5.19 참조):</p>
 <p>[ d_{12} = <em>{i C_1, j C_2 } d</em>{ij}. ]</p>
@@ -1154,7 +1160,7 @@ ddR = dada(derepRs, err = NULL, selfConsist = TRUE)</code></pre>
 
 
 In chunk 'fig-rerrorprofile1': Warning: Removed 82 rows containing missing values or values outside the scale range(`geom_line()`).</code></pre>
-<p><a href="05-chap_files/figure-html/fig-rerrorprofile1-1.png &quot;그림 5.34: plotErrors(ddF)에 의해 제공된 순방향 전이 오차율. 이는 품질(quality)의 함수로서 각 유형의 뉴클레오타이드 전이 빈도를 보여줍니다.&quot;"><img src="05-chap_files/figure-html/fig- rerrorprofile1-1.png" class="img-fluid"></a></p>
+<p><a href="05-chap_files/figure-html/fig-rerrorprofile1-1.png" title="그림 5.34: plotErrors(ddF)에 의해 제공된 순방향 전이 오차율. 이는 품질(quality)의 함수로서 각 유형의 뉴클레오타이드 전이 빈도를 보여줍니다."><img src="05-chap_files/figure-html/fig- rerrorprofile1-1.png" class="img-fluid"></a></p>
 <p>그림 5.34: <code>plotErrors(ddF)</code>에 의해 제공된 순방향 전이 오차율. 이는 품질(quality)의 함수로서 각 유형의 뉴클레오타이드 전이 빈도를 보여줍니다.</p>
 <p>오차가 추정되고 나면, 서열 변이들을 찾기 위해 데이터에 대해 알고리즘이 다시 실행됩니다:</p>
 <pre><code>dadaFs = dada(derepFs, err=ddF[[1]]$err_out, pool = TRUE)
@@ -1425,7 +1431,8 @@ names(derepRs) = sampleNames</code></pre>
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1434,8 +1441,69 @@ names(derepRs) = sampleNames</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1449,6 +1517,7 @@ names(derepRs) = sampleNames</code></pre>
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1611,44 +1680,54 @@ names(derepRs) = sampleNames</code></pre>
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1747,7 +1826,10 @@ names(derepRs) = sampleNames</code></pre>
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./04-chap.html" class="pagination-link" aria-label="유한 혼합 모델 (Finite Mixture Models)">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">유한 혼합 모델 (Finite Mixture Models)</span></span>

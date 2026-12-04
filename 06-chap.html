@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>8&nbsp; 가설 검정 (Hypothesis Testing) – Modern Statistics for Modern Biology</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -34,15 +40,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="./05-chap.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-45c1b2e5a2b0567ccfb99e4dfc03f650.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c9b791aeeaccc2bbf2f53c5a275786ad.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -72,7 +78,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -104,17 +110,17 @@ window.Quarto = {
 <link rel="stylesheet" href="msmb.css">
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-chap.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">가설 검정 (Hypothesis Testing)</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-chap.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">가설 검정 (Hypothesis Testing)</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -125,7 +131,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Modern Statistics for Modern Biology</a> 
@@ -252,7 +258,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -294,7 +300,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -345,7 +351,7 @@ window.Quarto = {
 <p>그림 6.2: 이진(예/아니오) 결정 내리기. 여기서는 (x)축을 따라 표시된 어떤 연속형 점수 (x)를 바탕으로 두 가지 가능한 결정을 “양성(positive)”과 “음성(negative)”으로 부릅니다. 파란색으로 음영 처리된 곡선은 클래스 중 하나(음성)에 대한 (x)의 분포 밀도를 보여주고, 빨간색으로 음영 처리된 곡선은 다른 클래스(양성)에 대한 것을 보여줍니다. 두 분포는 뚜렷이 구분되지만(빨간색 값들이 일반적으로 더 낮음), 일부 중첩되는 영역이 있습니다. 검은색 수직 막대는 결정 경계의 선택을 나타내며, 이는 색상 키로 강조된 네 가지 가능한 결과를 가져옵니다.</p>
 <p><a href="06-chap_files/figure-html/fig-testing- FDRvspstatic2-1.png" title="그림 6.3: 그림 6.2와 유사하지만, 이제 결과로 나오는 파란색 분포가 균등 분포(uniform distribution)가 되도록 비선형적이고 엄격하게 증가하는 변환 함수 p=f(x)를 사용하여 x를 원래 범위에서 [0,1] 범위로 변환했습니다. 그러한 함수는 항상 존재합니다: 그것은 x의 누적 분포 함수입니다(이는 3.6.7절에서 보았습니다). 우리는 그 결과를 p-값(p-value)이라고 부릅니다. 식 6.2의 FDR 정의는 그림 6.2와 여기 모두에 동일하게 적용됩니다."><img src="06-chap_files/figure-html/fig-testing- FDRvspstatic2-1.png" class="img-fluid"></a></p>
 <p>그림 6.3: 그림 6.2와 유사하지만, 이제 결과로 나오는 파란색 분포가 균등 분포(uniform distribution)가 되도록 비선형적이고 엄격하게 증가하는 변환 함수 (p=f(x))를 사용하여 (x)를 원래 범위에서 ([0,1]) 범위로 변환했습니다. 그러한 함수는 항상 존재합니다: 그것은 (x)의 누적 분포 함수입니다(이는 <a href="03-chap.html#sec-graphics-ecdf">3.6.7절</a>에서 보았습니다). 우리는 그 결과를 <strong>p-값(p-value)</strong>이라고 부릅니다. 식 6.2의 FDR 정의는 그림 6.2와 여기 모두에 동일하게 적용됩니다.</p>
-<p><a href="06-chap_files/figure-html/fig-testing-FDRvspanim-1.gif &quot;그림 6.4: 이 애니메이션은 의사 결정을 위해 (그림 6.2에서처럼) 일반적인 점수 x를 사용하는 것과 (그림 6.3에서처럼) 공식적인 가설 검정에서 얻은 p-값을 사용하는 것 사이의 유사성을 강조합니다. 우리는 6.10절과 그림 6.17에서 두 그룹 모델(two-group model)의 관점에서 이러한 개념들로 다시 돌아올 것입니다.&quot;"><img src="06-chap_files/figure-html/fig-testing- FDRvspanim-1.gif" class="img-fluid"></a></p>
+<p><a href="06-chap_files/figure-html/fig-testing-FDRvspanim-1.gif" title="그림 6.4: 이 애니메이션은 의사 결정을 위해 (그림 6.2에서처럼) 일반적인 점수 x를 사용하는 것과 (그림 6.3에서처럼) 공식적인 가설 검정에서 얻은 p-값을 사용하는 것 사이의 유사성을 강조합니다. 우리는 6.10절과 그림 6.17에서 두 그룹 모델(two-group model)의 관점에서 이러한 개념들로 다시 돌아올 것입니다."><img src="06-chap_files/figure-html/fig-testing- FDRvspanim-1.gif" class="img-fluid"></a></p>
 <p>그림 6.4: 이 애니메이션은 의사 결정을 위해 (그림 6.2에서처럼) 일반적인 점수 (x)를 사용하는 것과 (그림 6.3에서처럼) 공식적인 가설 검정에서 얻은 p-값을 사용하는 것 사이의 유사성을 강조합니다. 우리는 6.10절과 그림 6.17에서 두 그룹 모델(two-group model)의 관점에서 이러한 개념들로 다시 돌아올 것입니다.</p>
 <p>가설 검정은 전통적으로 p-값을 가장 먼저 가르쳐왔으며, 이를 근원적이고 기본적인 개념으로 소개해 왔습니다. 다중 검정과 허위 발견율은 그 후에 파생된 추가적인 아이디어로 제시되었습니다. 그렇게 하는 데에는 수학적, 실무적으로 타당한 이유가 있으며, 이 장의 나머지 부분도 이러한 전통을 따릅니다. 그러나 이 서론 섹션에서 우리는 허위 발견율이 사실 더 직관적인 개념이며, 실무에서도 더 유용한 경향이 있다는 점을 지적하고 싶습니다. p-값은 좀 더 추상적인 것이며, 종종 그것을 가지고 무엇을 해야 할지 명확하지 않아서 의사결정에 p-값을 사용하려는 사람들을 계속 혼란스럽게 합니다. 그래서 여기서는 교육적인 관점에서 순서를 뒤집어 허위 발견율에 대해 먼저 배워보고자 합니다. 그러면 p-값은 허위 발견율에 접근할 수 없을 때 의지해야 하는 차선책 정도로 생각할 수 있습니다.</p>
 <p>이진 결정 문제를 나타내는 그림 6.2를 고려해 봅시다. 요약 통계량 (x)가 특히 작을 때, 즉 수직 검은색 막대의 왼쪽에 떨어질 때마다 이를 _발견(discovery)_이라고 부른다고 합시다2. 그러면 <strong>허위 발견율</strong>(FDR)은 단순히 모든 발견 중 잘못된 발견의 비율입니다. 즉:</p>
@@ -438,7 +444,7 @@ ggplot(binomDensity) +
     values = c(`TRUE` = "red", `FALSE" = "darkgrey")) +
   geom_vline(xintercept = numHeads, col = "blue") +
   theme(legend.position = "none")</code></pre>
-<p><a href="06-chap_files/figure-html/fig-testing- findrej-1.png &quot;그림 6.7: 그림 6.5와 같지만, 전체 면적이 최대 (\alpha=0.05)가 되도록 가장 많은 수의 빈(bins)을 포함하도록 선택된 기각역(빨간색)이 표시된 모습.&quot;"><img src="06-chap_files/figure-html/fig-testing- findrej-1.png" class="img-fluid"></a></p>
+<p><a href="06-chap_files/figure-html/fig-testing- findrej-1.png" title="그림 6.7: 그림 6.5와 같지만, 전체 면적이 최대 (\alpha=0.05)가 되도록 가장 많은 수의 빈(bins)을 포함하도록 선택된 기각역(빨간색)이 표시된 모습."><img src="06-chap_files/figure-html/fig-testing- findrej-1.png" class="img-fluid"></a></p>
 <p>그림 6.7: 그림 6.5와 같지만, 전체 면적이 최대 ()가 되도록 가장 많은 수의 빈(bins)을 포함하도록 선택된 기각역(빨간색)이 표시된 모습.</p>
 <p>확률들에 대해 명시적으로 합계를 구하는 것은 번거로운 일이며, 여기서는 교육적인 가치를 위해 그렇게 했습니다. 1차원 분포의 경우, R은 밀도 함수(<code>dbinom</code> 등)뿐만 아니라 누적 분포 함수(<code>pbinom</code>)도 제공하며, 이들은 확률들에 대해 <code>cumsum</code>을 수행하는 것보다 더 정확하고 빠릅니다. 실제로는 이들을 사용해야 합니다.</p>
 <p>태스크</p>
@@ -564,7 +570,7 @@ alternative hypothesis: true difference in means is not equal to 0
 sample estimates:
 mean of x mean of y 
     5.032     5.526 </code></pre>
-<p><a href="06-chap_files/figure-html/fig-testing- plantgrowth-1.png &quot;그림 6.8: PlantGrowth 데이터.&quot;"><img src="06-chap_files/figure-html/fig-testing- plantgrowth-1.png" class="img-fluid"></a></p>
+<p><a href="06-chap_files/figure-html/fig-testing- plantgrowth-1.png" title="그림 6.8: PlantGrowth 데이터."><img src="06-chap_files/figure-html/fig-testing- plantgrowth-1.png" class="img-fluid"></a></p>
 <p>그림 6.8: <code>PlantGrowth</code> 데이터.</p>
 <p>질문 6.9</p>
 <p><code>trt1</code>과의 비교에서는 무엇을 얻나요? <code>trt1</code> 대 <code>trt2</code>는요?</p>
@@ -725,7 +731,7 @@ ggplot(tibble(
   xlab(expression(alpha)) +
   ylab("Prob( no false rejection )") +
   geom_hline(yintercept = 0.05, col = "red")</code></pre>
-<p><a href="06-chap_files/figure-html/fig-testing- bonferroni-1.png &quot;그림 6.11: 본페로니 방법. 플롯은 m=10000에 대해 (\alpha)의 함수로서 식 6.6의 그래프를 보여줍니다.&quot;"><img src="06-chap_files/figure-html/fig-testing- bonferroni-1.png" class="img-fluid"></a></p>
+<p><a href="06-chap_files/figure-html/fig-testing- bonferroni-1.png" title="그림 6.11: 본페로니 방법. 플롯은 m=10000에 대해 (\alpha)의 함수로서 식 6.6의 그래프를 보여줍니다."><img src="06-chap_files/figure-html/fig-testing- bonferroni-1.png" class="img-fluid"></a></p>
 <p>그림 6.11: 본페로니 방법. 플롯은 (m=10000)에 대해 ()의 함수로서 식 6.6의 그래프를 보여줍니다.</p>
 <p>그림 6.11에서 검은색 선은 (0.05 값에 해당하는) 빨간색 선과 (^{-6})에서 교차하는데, 이는 본페로니 방법에 의해 함축된 (0.05/m) 값보다 아주 약간 큽니다.</p>
 <p>질문 6.14</p>
@@ -753,7 +759,7 @@ awde = as.data.frame(results(aw)) |&gt; dplyr::filter(!is.na(pvalue))</code></pr
 <p><strong>alt:</strong> 귀무 가설이 거짓인 검정에서 얻은 p-값들. 이 두 성분의 상대적 크기는 참인 귀무 가설과 참인 대립 가설의 비율(즉, (m_0)와 (m))에 달려 있으며, 종종 히스토그램에서 시각적으로 추정할 수 있습니다. 분석의 통계적 검정력이 높다면 두 번째 성분(“alt”)은 대부분 작은 p-값들로 구성되며, 즉 히스토그램에서 0 근처의 정점으로 나타납니다. 일부 대립 가설에 대해 검정력이 높지 않다면 이 정점이 오른쪽으로 뻗어 나가는, 즉 “어깨(shoulder)” 모양을 가질 것으로 예상합니다. “null” 성분의 경우 (연속형 데이터와 검정 통계량에 대한 p-값의 정의에 따라) ([0,1])에서의 균등 분포를 예상합니다. airway 데이터에 대한 p-값 히스토그램을 그려봅시다.</p>
 <pre><code>ggplot(awde, aes(x = pvalue)) +
   geom_histogram(binwidth = 0.025, boundary = 0)</code></pre>
-<p><a href="06-chap_files/figure-html/fig-testing- awpvhist-1.png &quot;그림 6.12: airway 데이터에 대한 p-값 히스토그램.&quot;"><img src="06-chap_files/figure-html/fig-testing- awpvhist-1.png" class="img-fluid"></a></p>
+<p><a href="06-chap_files/figure-html/fig-testing- awpvhist-1.png" title="그림 6.12: airway 데이터에 대한 p-값 히스토그램."><img src="06-chap_files/figure-html/fig-testing- awpvhist-1.png" class="img-fluid"></a></p>
 <p>그림 6.12: <code>airway</code> 데이터에 대한 p-값 히스토그램.</p>
 <p>그림 6.12에서 우리는 예상된 혼합물을 봅니다. 또한 null 성분이 정확히 평평(균등)하지 않음을 볼 수 있는데, 이는 데이터가 카운트(counts)이기 때문입니다. 카운트가 높을 때는 준연속(quasi-continuous)으로 보이지만, 카운트가 낮은 검정의 경우 데이터의 이산성(discreteness)과 그 결과로 나타나는 p-값이 히스토그램 오른쪽의 뾰족한 부분(spikes)으로 나타납니다.</p>
 <p>이제 우리가 p-값이 ()보다 작은 모든 검정을 기각한다고 가정해 봅시다. 우리는 다음 코드로 생성된 그림 6.13과 같은 플롯을 통해 허위 발견 비율(false discovery proportion)의 추정치를 시각적으로 결정할 수 있습니다.</p>
@@ -763,7 +769,7 @@ ggplot(awde,
   aes(x = pvalue)) + geom_histogram(binwidth = binw, boundary = 0) +
   geom_hline(yintercept = pi0 * binw * nrow(awde), col = "blue") +
   geom_vline(xintercept = alpha, col = "red")</code></pre>
-<p><a href="06-chap_files/figure-html/fig-testing- awpvvisfdr-1.png &quot;그림 6.13: p-값 히스토그램을 통한 FDR의 시각적 추정.&quot;"><img src="06-chap_files/figure-html/fig-testing- awpvvisfdr-1.png" class="img-fluid"></a></p>
+<p><a href="06-chap_files/figure-html/fig-testing- awpvvisfdr-1.png" title="그림 6.13: p-값 히스토그램을 통한 FDR의 시각적 추정."><img src="06-chap_files/figure-html/fig-testing- awpvvisfdr-1.png" class="img-fluid"></a></p>
 <p>그림 6.13: p-값 히스토그램을 통한 FDR의 시각적 추정.</p>
 <p>우리는 첫 번째 빈 ([0, ])에 4772개의 p-값이 있음을 알 수 있는데, 이 중 약 945개는 null일 것으로 예상됩니다(파란색 선으로 표시됨). 따라서 우리는 잘못된 기각의 비율을 다음과 같이 추정할 수 있습니다.</p>
 <pre><code>pi0 * alpha / mean(awde$pvalue &lt;= alpha)
@@ -790,7 +796,7 @@ m    = nrow(awde)
 
 ggplot(dplyr::filter(awde, rank &lt;= 7000), aes(x = rank, y = pvalue)) +
   geom_line() + geom_abline(slope = phi / m, col = "red")</code></pre>
-<p><a href="06-chap_files/figure- html/fig-testing-BH-1.png &quot;그림 6.14: 벤자미니-호크버그 절차의 시각화. 하위 7000개 p-값들을 확대한 모습입니다.&quot;"><img src="06-chap_files/figure-html/fig-testing-BH-1.png" class="img-fluid"></a></p>
+<p><a href="06-chap_files/figure- html/fig-testing-BH-1.png" title="그림 6.14: 벤자미니-호크버그 절차의 시각화. 하위 7000개 p-값들을 확대한 모습입니다."><img src="06-chap_files/figure-html/fig-testing-BH-1.png" class="img-fluid"></a></p>
 <p>그림 6.14: 벤자미니-호크버그 절차의 시각화. 하위 7000개 p-값들을 확대한 모습입니다.</p>
 <p>이 방법은 검은색 선(우리 p-값들)과 빨간색 선(기울기 (/ m))이 교차하는 가장 오른쪽 지점을 찾습니다. 그런 다음 그 왼쪽의 모든 검정들을 기각합니다.</p>
 <pre><code>kmax = with(arrange(awde, rank),
@@ -817,7 +823,7 @@ kmax
   mutate(oneminusp = 1 - pvalue,
          N = n() - row_number())</code></pre>
 <p>alpha = 0.05 jj = round(nrow(awdef) * c(1, 0.5)) slope = with(awdef, diff(N[jj]) / diff(oneminusp[jj])) ggplot(awdef) + geom_point(aes(x = oneminusp, y = N), size = 0.15) + xlab(expression(1-p[i])) + ylab(expression(N(p[i]))) + geom_abline(intercept = 0, slope = slope, col = “red3”) + geom_hline(yintercept = slope, linetype = “dotted”) + geom_vline(xintercept = 1, linetype = “dotted”) + geom_text(x = 0, y = slope, label = paste(round(slope)), hjust = -0.1, vjust = -0.25)</p>
-<p><a href="06-chap_files/figure-html/fig-testing- SchwederSpjotvoll-1.png &quot;그림 6.15: 질문 6.17의 답변에서 설명된 Schweder와 Spjøtvoll 플롯.&quot;"><img src="06-chap_files/figure-html/fig-testing- SchwederSpjotvoll-1.png" class="img-fluid"></a></p>
+<p><a href="06-chap_files/figure-html/fig-testing- SchwederSpjotvoll-1.png" title="그림 6.15: 질문 6.17의 답변에서 설명된 Schweder와 Spjøtvoll 플롯."><img src="06-chap_files/figure-html/fig-testing- SchwederSpjotvoll-1.png" class="img-fluid"></a></p>
 <p>그림 6.15: Schweder와 Spjøtvoll 플롯.</p>
 <p><code>awdef</code>에는 22,853개의 행이 있으며, 따라서 이 단순한 추정치에 따르면 22853-17302=5551개의 대립 가설이 존재합니다.</p>
 </section>
@@ -894,12 +900,12 @@ mean(cts)
 <p>다음으로 유전자 전체에 대한 이 수치의 히스토그램을 생성하고, p-값에 대해 플롯합니다(그림 6.18 및 6.19).</p>
 <pre><code>ggplot(awde, aes(x = asinh(baseMean))) +
   geom_histogram(bins = 60)</code></pre>
-<p><a href="06-chap_files/figure-html/fig-testing-basemean- hist-1.png &quot;그림 6.18: baseMean의 히스토그램. 0에 가까운 값부터 약 330,000까지 넓은 동적 범위를 포괄하고 있음을 알 수 있습니다.&quot;"><img src="06-chap_files/figure-html/fig-testing-basemean- hist-1.png" class="img-fluid"></a></p>
+<p><a href="06-chap_files/figure-html/fig-testing-basemean- hist-1.png" title="그림 6.18: baseMean의 히스토그램. 0에 가까운 값부터 약 330,000까지 넓은 동적 범위를 포괄하고 있음을 알 수 있습니다."><img src="06-chap_files/figure-html/fig-testing-basemean- hist-1.png" class="img-fluid"></a></p>
 <p>그림 6.18: <code>baseMean</code>의 히스토그램. 0에 가까운 값부터 약 330,000까지 넓은 동적 범위를 포괄하고 있음을 알 수 있습니다.</p>
 <pre><code>ggplot(awde, aes(x = rank(baseMean), y = -log10(pvalue))) +
   geom_hex(bins = 60) +
   theme(legend.position = "none")</code></pre>
-<p><a href="06-chap_files/figure-html/fig-testing-basemean- scp-1.png &quot;그림 6.19: baseMean의 순위(rank) 대 p-값의 상용로그 역수(negative logarithm)의 산점도. baseMean 값이 작을 때는 작은 p-값이 나타나지 않습니다. 모든 관측치에 걸친 리드 카운트가 일정 크기 이상인 유전자에 대해서만 차등 발현 검정이 작은 p-값을 내놓을 수 있는 검정력을 갖습니다.&quot;"><img src="06-chap_files/figure-html/fig-testing-basemean- scp-1.png" class="img-fluid"></a></p>
+<p><a href="06-chap_files/figure-html/fig-testing-basemean- scp-1.png" title="그림 6.19: baseMean의 순위(rank) 대 p-값의 상용로그 역수(negative logarithm)의 산점도. baseMean 값이 작을 때는 작은 p-값이 나타나지 않습니다. 모든 관측치에 걸친 리드 카운트가 일정 크기 이상인 유전자에 대해서만 차등 발현 검정이 작은 p-값을 내놓을 수 있는 검정력을 갖습니다."><img src="06-chap_files/figure-html/fig-testing-basemean- scp-1.png" class="img-fluid"></a></p>
 <p>그림 6.19: <code>baseMean</code>의 순위(rank) 대 p-값의 상용로그 역수(negative logarithm)의 산점도. <code>baseMean</code> 값이 작을 때는 작은 p-값이 나타나지 않습니다. 모든 관측치에 걸친 리드 카운트가 일정 크기 이상인 유전자에 대해서만 차등 발현 검정이 작은 p-값을 내놓을 수 있는 검정력을 갖습니다.</p>
 <p>질문 6.21</p>
 <p>히스토그램에 왜 () 변환을 사용했을까요? 변환을 하지 않았을 때, 로그 변환을 했을 때, 이동된 로그 변환(즉, ((x+)))을 했을 때는 어떤 모습일까요?</p>
@@ -911,11 +917,11 @@ mean(cts)
 <p>그림 6.20과 6.21에서 우리는 <code>stratum</code>별로 계층화된 p-값의 히스토그램과 ECDF를 봅니다.</p>
 <pre><code>ggplot(awde, aes(x = pvalue)) + facet_wrap( ~ stratum, nrow = 4) +
   geom_histogram(binwidth = 0.025, boundary = 0)</code></pre>
-<p><a href="06-chap_files/figure-html/fig-testing-awde-stratified- hist-1.png &quot;그림 6.20: airway 데이터의 p-값 히스토그램. baseMean 값이 증가함에 따라 정의된 동일한 크기의 그룹들로 계층화된 모습.&quot;"><img src="06-chap_files/figure-html/fig-testing-awde-stratified- hist-1.png" class="img-fluid"></a></p>
+<p><a href="06-chap_files/figure-html/fig-testing-awde-stratified- hist-1.png" title="그림 6.20: airway 데이터의 p-값 히스토그램. baseMean 값이 증가함에 따라 정의된 동일한 크기의 그룹들로 계층화된 모습."><img src="06-chap_files/figure-html/fig-testing-awde-stratified- hist-1.png" class="img-fluid"></a></p>
 <p>그림 6.20: <code>airway</code> 데이터의 p-값 히스토그램. <code>baseMean</code> 값이 증가함에 따라 정의된 동일한 크기의 그룹들로 계층화된 모습.</p>
 <pre><code>ggplot(awde, aes(x = pvalue, col = stratum)) +
   stat_ecdf(geom = "step") + theme(legend.position = "bottom")</code></pre>
-<p><a href="06-chap_files/figure-html/fig-testing-awde-stratified- ecdf-1.png &quot;그림 6.21: 그림 6.20과 동일한 데이터를 ECDF로 표시한 모습.&quot;"><img src="06-chap_files/figure-html/fig-testing-awde-stratified- ecdf-1.png" class="img-fluid"></a></p>
+<p><a href="06-chap_files/figure-html/fig-testing-awde-stratified- ecdf-1.png" title="그림 6.21: 그림 6.20과 동일한 데이터를 ECDF로 표시한 모습."><img src="06-chap_files/figure-html/fig-testing-awde-stratified- ecdf-1.png" class="img-fluid"></a></p>
 <p>그림 6.21: 그림 6.20과 동일한 데이터를 ECDF로 표시한 모습.</p>
 <p>이러한 계층(strata)들에 대해 두 그룹 모델을 따로 적합시킨다면, (<em>0)와 (f</em>{})에 대해 상당히 다른 추정치를 얻게 될 것입니다. 가장 낮게 발현된 유전자들의 경우 <strong><a href="https://bioconductor.org/packages/DESeq2/">DESeq2</a></strong> 검정의 검정력이 낮으며, p-값들은 본질적으로 모두 귀무(null) 성분에서 나옵니다. 평균 발현량이 높아질수록 히스토그램에서 작은 p-값 정점의 높이가 높아지는데, 이는 검정의 검정력이 증가함을 반영합니다.</p>
 <p>이를 다중 검정 처리를 개선하는 데 사용할 수 있을까요? 그것이 가능하다는 것이 밝혀졌습니다. 한 가지 접근 방식은 <strong>독립 가설 가중치 부여(independent hypothesis weighting, IHW)</strong> 입니다 (<a href="16-chap.html#ref-Ignatiadis:2016">Ignatiadis et al.&nbsp;2016</a>; <a href="16-chap.html#ref-Ignatiadis:JRSSB:2021">Ignatiadis and Huber 2021</a>)22.</p>
@@ -935,7 +941,7 @@ sum(padj_BH &lt; 0.1)
 <p>가설 가중치를 사용하면 더 많은 기각(rejections)을 얻습니다. 이 데이터의 경우 차이가 두드러지긴 하지만 극적이진 않은데, 이는 이미 신호 대 잡음비가 꽤 높기 때문입니다. 처음부터 검정력이 낮은 다른 상황(예: 반복 수가 적거나, 데이터에 노이즈가 더 많거나, 처리 효과가 덜 급격한 경우)에서는 IHW를 사용하는 효과가 더 뚜렷할 수 있습니다.</p>
 <p><code>ihw</code> 함수에 의해 결정된 가중치들을 살펴볼 수 있습니다(그림 6.22).</p>
 <pre><code>plot(ihw_res)</code></pre>
-<p><a href="06-chap_files/figure-html/fig-testing- ihwplot-1.png &quot;그림 6.22: ihw 함수에 의해 결정된 가설 가중치. 여기서 함수의 기본 설정은 22개의 계층(strata)을 선택한 반면, 위에서의 수동 탐색(그림 6.20, 6.21)에서는 6개를 사용했습니다. 실제로는 이는 사소한 세부 사항입니다.&quot;"><img src="06-chap_files/figure-html/fig-testing- ihwplot-1.png" class="img-fluid"></a></p>
+<p><a href="06-chap_files/figure-html/fig-testing- ihwplot-1.png" title="그림 6.22: ihw 함수에 의해 결정된 가설 가중치. 여기서 함수의 기본 설정은 22개의 계층(strata)을 선택한 반면, 위에서의 수동 탐색(그림 6.20, 6.21)에서는 6개를 사용했습니다. 실제로는 이는 사소한 세부 사항입니다."><img src="06-chap_files/figure-html/fig-testing- ihwplot-1.png" class="img-fluid"></a></p>
 <p>그림 6.22: <code>ihw</code> 함수에 의해 결정된 가설 가중치. 여기서 함수의 기본 설정은 22개의 계층(strata)을 선택한 반면, 위에서의 수동 탐색(그림 6.20, 6.21)에서는 6개를 사용했습니다. 실제로는 이는 사소한 세부 사항입니다.</p>
 <p>직관적으로 여기서 일어나는 일은, IHW가 <code>baseMean</code>이 높은 가설 계층에 더 많은 가중치를 부여하고, 카운트가 매우 낮은 계층에는 낮은 가중치를 부여하기로 선택한 것입니다. 벤자미니-호크버그 방법은 특정한 제1종 오류 예산을 가지고 있는데, 이를 모든 가설에 똑같이 분배하는 대신, 여기서는 어차피 작은 fdr을 가질 가능성이 거의 없는 계층에서 예산을 가져와 많은 가설이 작은 fdr에서 기각될 수 있는 계층에 “투자”하는 것입니다.</p>
 <p>질문 6.23</p>
@@ -1072,7 +1078,8 @@ sum(padj_BH &lt; 0.1)
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1081,8 +1088,69 @@ sum(padj_BH &lt; 0.1)
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1096,6 +1164,7 @@ sum(padj_BH &lt; 0.1)
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1258,44 +1327,54 @@ sum(padj_BH &lt; 0.1)
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1394,7 +1473,10 @@ sum(padj_BH &lt; 0.1)
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./05-chap.html" class="pagination-link" aria-label="군집화 (Clustering)">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">군집화 (Clustering)</span></span>
